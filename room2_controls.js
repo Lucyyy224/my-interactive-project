@@ -83,6 +83,9 @@ function showLavaAndSun() {
       sun2Img.style.opacity = '1';
     });
   }
+    // 播放 fire 声音
+  if (window.playFireSound) window.playFireSound();
+
 }
 
 // ----- 键盘调试：按数字 2 模拟 BTN3 -----

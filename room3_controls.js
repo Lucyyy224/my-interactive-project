@@ -89,6 +89,7 @@ function startCloudsRoom3() {
     cloud.style.animationDuration = duration + 's';
     cloud.style.animationDelay = delay + 's';
   });
+  if (window.playWindSound) window.playWindSound();
 }
 
 // ---------- 键盘调试：按 3 键模拟 BTN4 ----------

@@ -98,6 +98,7 @@ function startRainAndSea() {
       img.style.animation = `seaFlicker 3s ease-in-out ${delay}s infinite alternate`;
     });
   }, 4000);
+  if (window.playRainSound) window.playRainSound();
 }
 
 // ------- 键盘调试（不用 Arduino 也能看效果）-------

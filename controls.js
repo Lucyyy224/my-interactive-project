@@ -87,6 +87,7 @@ function activateRainMode() {
 
   // 云停止并消失
   stopClouds(true);
+  if (window.playRainSound) window.playRainSound();
 }
 
 // BTN3：太阳 + 树
@@ -109,6 +110,7 @@ function activateSunMode() {
   if (window.startSunTree) {
     window.startSunTree();
   }
+  if (window.playFireSound) window.playFireSound();
 }
 
 // BTN4：云动画
@@ -124,6 +126,7 @@ function activateCloudMode() {
 
   // 云出现并开始移动
   startClouds();
+  if (window.playWindSound) window.playWindSound();
 }
 
 // ===== 云动画控制 =====
