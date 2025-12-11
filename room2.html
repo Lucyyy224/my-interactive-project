@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Room 2</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="room2_controls.js" defer></script>
+</head>
+<body>
+
+  <!-- 连接 Arduino -->
+  <button id="connect-arduino" class="connect-btn">Connect Arduino</button>
+
+  <div class="scene">
+
+    <!-- 背景：最底层 -->
+    <img src="room2/background.PNG" class="room2-layer room2-bg" />
+
+    <!-- 星星：一闪一闪 -->
+    <img src="room2/star1.PNG" class="room2-layer room2-star" id="star1" />
+    <img src="room2/star2.PNG" class="room2-layer room2-star" id="star2" />
+    <img src="room2/star3.PNG" class="room2-layer room2-star" id="star3" />
+    <img src="room2/star4.PNG" class="room2-layer room2-star" id="star4" />
+    <img src="room2/star5.PNG" class="room2-layer room2-star" id="star5" />
+    <img src="room2/star6.PNG" class="room2-layer room2-star" id="star6" />
+
+    <!-- 按钮3时出现的 lava + sun -->
+    <img src="room2/lava.PNG" class="room2-layer room2-lava hidden" id="lava" />
+    <img src="room2/sun.PNG"  class="room2-layer room2-sun  hidden" id="sun2" />
+
+    <!-- 返回 room0 -->
+    <a href="index.html" class="back-btn">Back</a>
+
+  </div>
+
+</body>
+</html>

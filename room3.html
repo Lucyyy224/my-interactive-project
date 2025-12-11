@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Room 3</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="room3_controls.js" defer></script>
+</head>
+<body>
+
+  <!-- 连接 Arduino -->
+  <button id="connect-arduino" class="connect-btn">Connect Arduino</button>
+
+  <div class="scene">
+
+    <!-- 背景：最底层 -->
+    <img src="room3/background.PNG" class="room3-layer room3-bg" />
+
+    <!-- 天鹅：缓慢旋转 -->
+    <img src="room3/swan.PNG" class="room3-layer room3-swan" id="swan" />
+
+    <!-- 云：透明度不一，静止；按 BTN4 后开始移动 -->
+    <img src="room3/cloud1.PNG" class="room3-layer room3-cloud" id="cloud1-3" />
+    <img src="room3/cloud2.PNG" class="room3-layer room3-cloud" id="cloud2-3" />
+    <img src="room3/cloud3.PNG" class="room3-layer room3-cloud" id="cloud3-3" />
+    <img src="room3/cloud4.PNG" class="room3-layer room3-cloud" id="cloud4-3" />
+    <img src="room3/cloud5.PNG" class="room3-layer room3-cloud" id="cloud5-3" />
+    <img src="room3/cloud6.PNG" class="room3-layer room3-cloud" id="cloud6-3" />
+
+    <!-- 返回 room0 -->
+    <a href="index.html" class="back-btn">Back</a>
+
+  </div>
+
+</body>
+</html>

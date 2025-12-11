@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Room 1</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="room1_controls.js" defer></script>
+</head>
+<body>
+
+  <!-- 连接 Arduino 按钮 -->
+  <button id="connect-arduino" class="connect-btn">Connect Arduino</button>
+
+  <div class="scene">
+
+    <!-- 背景：始终在最底 -->
+    <img src="room1/background.PNG" class="room1-layer room1-bg" />
+
+    <!-- rain1-3：按钮2按下后逐渐出现、循环淡入淡出 -->
+    <img src="room1/rain1.PNG" class="room1-layer room1-rain hidden" id="rain1" />
+    <img src="room1/rain2.PNG" class="room1-layer room1-rain hidden" id="rain2" />
+    <img src="room1/rain3.PNG" class="room1-layer room1-rain hidden" id="rain3" />
+
+    <!-- sea1-5：rain 出现一段时间后，再逐渐出现并闪烁 -->
+    <img src="room1/sea1.PNG" class="room1-layer room1-sea hidden" id="sea1" />
+    <img src="room1/sea2.PNG" class="room1-layer room1-sea hidden" id="sea2" />
+    <img src="room1/sea3.PNG" class="room1-layer room1-sea hidden" id="sea3" />
+    <img src="room1/sea4.PNG" class="room1-layer room1-sea hidden" id="sea4" />
+    <img src="room1/sea5.PNG" class="room1-layer room1-sea hidden" id="sea5" />
+
+    <!-- 返回 room0 -->
+    <a href="index.html" class="back-btn">Back</a>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Room 0</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- p5.js -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
+  <!-- 树 + 雨 -->
+  <script src="sketch.js"></script>
+  <!-- Arduino + 模式切换 -->
+  <script src="controls.js" defer></script>
+</head>
+<body>
+
+  <!-- 连接 Arduino -->
+  <button id="connect-arduino" class="connect-btn">Connect Arduino</button>
+
+  <div id="room0" class="scene">
+
+    <!-- 背景 -->
+    <img src="room0/background.PNG" class="layer background" />
+
+    <!-- 云（默认隐藏，只在 BTN4 时显示 + 移动） -->
+    <img id="cloud1" src="room0/cloud1.PNG" class="cloud layer hidden" />
+    <img id="cloud2" src="room0/cloud2.PNG" class="cloud layer hidden" />
+    <img id="cloud3" src="room0/cloud3.PNG" class="cloud layer hidden" />
+    <img id="cloud4" src="room0/cloud4.PNG" class="cloud layer hidden" />
+    <img id="cloud5" src="room0/cloud5.PNG" class="cloud layer hidden" />
+
+    <a href="room1.html">
+  <img id="door1" src="room0/door1.PNG" class="door" />
+</a>
+
+<a href="room2.html">
+  <img id="door2" src="room0/door2.PNG" class="door" />
+</a>
+
+<a href="room3.html">
+  <img id="door3" src="room0/door3.PNG" class="door" />
+</a>
+
+
+    <!-- p5 全屏画布（用来画雨 + 树） -->
+    <div id="tree-holder"></div>
+
+    <!-- 雨 PNG（BTN2 时出现） -->
+    <img id="rain1" src="room1/rain1.PNG" class="rain-img hidden" />
+    <img id="rain2" src="room1/rain2.PNG" class="rain-img hidden" />
+    <img id="rain3" src="room1/rain3.PNG" class="rain-img hidden" />
+
+    <!-- 太阳 PNG（BTN3 时出现） -->
+    <img id="sun" src="room0/sun.PNG" class="sun-img hidden" />
+
+  </div>
+
+</body>
+</html>
+
