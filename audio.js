@@ -1,26 +1,23 @@
-// audio.js
-// -----------------------------------
-// 统一管理 4 段声音：ambient / rain / fire / wind
-// ambient：BGM，一直循环（第一次点击页面后开始）
-//  rain / fire / wind：互斥，只会有一个在播放
-// -----------------------------------
+
+// Controls ambient BGM + three effect sounds
 
 const ambientAudio = new Audio('sound/ambient.mp3');
 ambientAudio.loop = true;
-ambientAudio.volume = 0.6;  // 想更小可以改 0.3 之类
+ambientAudio.volume = 0.6;
 
-const rainAudio  = new Audio('sound/rain.mp3');
-const fireAudio  = new Audio('sound/fire.mp3');
-const windAudio  = new Audio('sound/wind.mp3');
+const rainAudio = new Audio('sound/rain.mp3');
+const fireAudio = new Audio('sound/fire.mp3');
+const windAudio = new Audio('sound/wind.mp3');
 
+// Ambient loops continuously; effects play one at a time
 rainAudio.loop = true;
 fireAudio.loop = true;
 windAudio.loop = true;
 
-let currentEffect = null;   // 'rain' | 'fire' | 'wind' | null
+let currentEffect = null;    // 'rain' | 'fire' | 'wind' | null
 let ambientStarted = false;
 
-// ---- BGM：第一次用户点击任何地方时开始播放 ----
+// Start ambient BGM after the user's first interaction
 function startAmbientOnce() {
   if (ambientStarted) return;
   ambientStarted = true;
@@ -30,10 +27,10 @@ function startAmbientOnce() {
   });
 }
 
-// 任何点击都可以触发一次（解决浏览器的自动播放限制）
+// Enables audio playback under browser autoplay rules
 document.addEventListener('click', startAmbientOnce, { once: true });
 
-// ---- 内部函数：停止当前效果音 ----
+// Stop the currently active effect sound
 function stopCurrentEffect() {
   if (currentEffect === 'rain') {
     rainAudio.pause();
@@ -48,26 +45,28 @@ function stopCurrentEffect() {
   currentEffect = null;
 }
 
-// ---- 对外暴露的三个函数（别的 js 调用） ----
+// Play rain effect
 function playRainSound() {
   stopCurrentEffect();
   currentEffect = 'rain';
   rainAudio.play().catch(err => console.warn('rain play error', err));
 }
 
+// Play fire effect
 function playFireSound() {
   stopCurrentEffect();
   currentEffect = 'fire';
   fireAudio.play().catch(err => console.warn('fire play error', err));
 }
 
+// Play wind effect
 function playWindSound() {
   stopCurrentEffect();
   currentEffect = 'wind';
   windAudio.play().catch(err => console.warn('wind play error', err));
 }
 
-// 挂到 window 上，方便别的文件调用
-window.playRainSound  = playRainSound;
-window.playFireSound  = playFireSound;
-window.playWindSound  = playWindSound;
+// Make functions available to other scripts
+window.playRainSound = playRainSound;
+window.playFireSound = playFireSound;
+window.playWindSound = playWindSound;

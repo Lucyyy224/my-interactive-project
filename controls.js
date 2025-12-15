@@ -1,5 +1,5 @@
-// controls.js
 
+// Handles Arduino input and scene state
 const connectBtn = document.getElementById('connect-arduino');
 
 const rainImgs = [
@@ -14,11 +14,11 @@ const clouds = Array.from(document.querySelectorAll('.cloud'));
 let port = null;
 let reader = null;
 
-// 连接 Arduino
+// Connect to Arduino over Web Serial
 connectBtn.addEventListener('click', async () => {
   try {
     if (!('serial' in navigator)) {
-      alert('This browser does not support Web Serial.\n请用 Chrome / Edge 打开。');
+      alert('This browser does not support Web Serial.\nPlease use Chrome or Edge.');
       return;
     }
 
@@ -31,11 +31,11 @@ connectBtn.addEventListener('click', async () => {
     listenToSerial();
   } catch (err) {
     console.error('Failed to connect:', err);
-    alert('连接 Arduino 失败，请检查。');
+    alert('Failed to connect to Arduino. Please check the cable and board.');
   }
 });
 
-// 串口读取
+// Read data from the serial port
 async function listenToSerial() {
   try {
     const textDecoder = new TextDecoderStream();
@@ -59,6 +59,7 @@ async function listenToSerial() {
   }
 }
 
+// Handle one line of serial input
 function handleSerialLine(line) {
   console.log('Serial:', JSON.stringify(line));
 
@@ -71,67 +72,73 @@ function handleSerialLine(line) {
   }
 }
 
-// ===== 模式切换 =====
+// ===== Mode switching =====
 
-// BTN2：下雨
+// BTN2: rain mode
 function activateRainMode() {
   console.log('Mode: rain');
 
   if (!window.appState) window.appState = {};
   window.appState.mode = 'rain';
 
-  // 雨 PNG 显示
+  // Show rain images
   rainImgs.forEach(img => img && img.classList.remove('hidden'));
-  // 太阳隐藏
+  // Hide sun
   if (sunImg) sunImg.classList.add('hidden');
 
-  // 云停止并消失
+  // Stop and hide clouds
   stopClouds(true);
+
+  // Play rain sound
   if (window.playRainSound) window.playRainSound();
 }
 
-// BTN3：太阳 + 树
+// BTN3: sun + tree mode
 function activateSunMode() {
   console.log('Mode: sun');
 
   if (!window.appState) window.appState = {};
   window.appState.mode = 'sun';
 
-  // 雨 PNG 隐藏
+  // Hide rain images
   rainImgs.forEach(img => img && img.classList.add('hidden'));
 
-  // 太阳出现
+  // Show sun
   if (sunImg) sunImg.classList.remove('hidden');
 
-  // 云停止并消失
+  // Stop and hide clouds
   stopClouds(true);
 
-  // 树从底部长出来
+  // Start tree animation (if defined)
   if (window.startSunTree) {
     window.startSunTree();
   }
+
+  // Play fire sound
   if (window.playFireSound) window.playFireSound();
 }
 
-// BTN4：云动画
+// BTN4: cloud mode
 function activateCloudMode() {
   console.log('Mode: cloud');
 
   if (!window.appState) window.appState = {};
   window.appState.mode = 'cloud';
 
-  // 雨 PNG & 太阳隐藏
+  // Hide rain images and sun
   rainImgs.forEach(img => img && img.classList.add('hidden'));
   if (sunImg) sunImg.classList.add('hidden');
 
-  // 云出现并开始移动
+  // Show and animate clouds
   startClouds();
+
+  // Play wind sound
   if (window.playWindSound) window.playWindSound();
 }
 
-// ===== 云动画控制 =====
+// ===== Cloud animation control =====
 
-// show = 是否需要彻底隐藏（雨/太阳模式时为 true）
+// Stop cloud animation; hide if hide=true
 function stopClouds(hide = false) {
   clouds.forEach(cloud => {
     if (!cloud) return;
@@ -145,26 +152,26 @@ function stopClouds(hide = false) {
   });
 }
 
+// Start cloud animation with random speed and offset
 function startClouds() {
   clouds.forEach(cloud => {
     if (!cloud) return;
 
-    // 显示云
     cloud.classList.remove('hidden');
     cloud.classList.add('cloud-moving');
 
-    const duration = 18 + Math.random() * 10; // 18~28s
-    const delay = -Math.random() * 10;        // 从中途开始
+    const duration = 18 + Math.random() * 10; // 18–28s
+    const delay = -Math.random() * 10;        // start in the middle of the loop
 
     cloud.style.animationDuration = duration + 's';
     cloud.style.animationDelay = delay + 's';
   });
 }
 
-// ===== 键盘调试（不用 Arduino 也能测试）=====
+// ===== Keyboard debug (for testing without Arduino) =====
 // 1 = rain, 2 = sun, 3 = cloud
 window.addEventListener('keydown', (e) => {
-  if (e.key === '1') activateRainMode();   // 模拟 BTN2
-  if (e.key === '2') activateSunMode();    // 模拟 BTN3
-  if (e.key === '3') activateCloudMode();  // 模拟 BTN4
+  if (e.key === '1') activateRainMode();   // simulate BTN2
+  if (e.key === '2') activateSunMode();    // simulate BTN3
+  if (e.key === '3') activateCloudMode();  // simulate BTN4
 });

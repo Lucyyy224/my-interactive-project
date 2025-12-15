@@ -1,3 +1,5 @@
+/* Global layout and default styles */
+
 html, body {
   margin: 0;
   padding: 0;
@@ -14,7 +16,7 @@ html, body {
   position: relative;
 }
 
-/* 铺满屏幕的图层（背景 + 云） */
+/* Fullscreen image layers (background + clouds) */
 .layer {
   position: absolute;
   width: 100%;
@@ -22,7 +24,7 @@ html, body {
   object-fit: cover;
 }
 
-/* 连接 Arduino 按钮 */
+/* Connect Arduino button */
 .connect-btn {
   position: fixed;
   top: 10px;
@@ -31,7 +33,7 @@ html, body {
   padding: 6px 10px;
 }
 
-/* 层级：背景 < 云 < 门 < p5层 < 雨PNG/太阳PNG */
+/* Layer order in Room 0: background < clouds < doors < p5 canvas < rain/sun PNGs */
 .background { z-index: 1; }
 .cloud      { z-index: 2; }
 .door       { z-index: 3; }
@@ -39,7 +41,7 @@ html, body {
 .rain-img,
 .sun-img    { z-index: 5; }
 
-/* 门：4×6 小图（你可以微调大小） */
+/* Door images (scaled small, clickable) */
 .door {
   position: absolute;
   width: 12vw;
@@ -47,12 +49,12 @@ html, body {
   object-fit: contain;
 }
 
-/* 门的坐标（根据你之前的图） */
+/* Door positions */
 #door1 { left: 7%;  top: 56%; }
 #door2 { left: 61%; top: 53%; }
 #door3 { left: 81%; top: 56%; }
 
-/* p5 画布容器：全屏透明 */
+/* p5 canvas container: full screen, click-through */
 #tree-holder {
   position: absolute;
   top: 0;
@@ -62,7 +64,7 @@ html, body {
   pointer-events: none;
 }
 
-/* 雨 PNG 位置（装饰） */
+/* Rain PNG positions (decorative overlays) */
 .rain-img {
   position: absolute;
   width: 20vw;
@@ -73,7 +75,7 @@ html, body {
 #rain2 { left: 45%; top: 10%; }
 #rain3 { left: 70%; top: 18%; }
 
-/* 太阳 PNG：左上角 */
+/* Sun PNG position (top-left corner) */
 .sun-img {
   position: absolute;
   width: 12vw;
@@ -83,12 +85,12 @@ html, body {
   top: 5%;
 }
 
-/* 通用隐藏 */
+/* Utility: hide element */
 .hidden {
   display: none;
 }
 
-/* 云移动动画（BTN4 时加 cloud-moving + 去掉 hidden） */
+/* Cloud movement animation in Room 0 (BTN4) */
 .cloud-moving {
   animation-name: cloudMove;
   animation-iteration-count: infinite;
@@ -100,28 +102,23 @@ html, body {
   100% { transform: translateX(15vw); }
 }
 
-/* --- room1 专用 --- */
+/* --- Room 1 --- */
 
-/* 铺满屏幕的图层：所有 sea/rain/background 都用它 */
+/* Fullscreen layers for Room 1: background / rain / sea */
 .room1-layer {
   position: absolute;
-  inset: 0;              /* top:0; right:0; bottom:0; left:0; 的缩写 */
+  inset: 0;              /* shorthand for top/right/bottom/left: 0 */
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* 层级：背景 < rain < sea */
+/* Layer order: background < rain < sea */
 .room1-bg   { z-index: 1; }
 .room1-rain { z-index: 2; }
 .room1-sea  { z-index: 3; }
 
-/* 隐藏工具类（你前面如果已经有 .hidden 就不用重复写） */
-.hidden {
-  display: none;
-}
-
-/* 返回按钮 */
+/* Back button in bottom-left corner */
 .back-btn {
   position: absolute;
   left: 5%;
@@ -135,7 +132,7 @@ html, body {
   background: rgba(0,0,0,0.4);
 }
 
-/* rain 淡入淡出循环（逐渐显示） */
+/* Rain fade-in / fade-out loop */
 @keyframes rainFade {
   0%   { opacity: 0; }
   30%  { opacity: 1; }
@@ -143,7 +140,7 @@ html, body {
   100% { opacity: 0; }
 }
 
-/* sea 闪烁（忽明忽暗） */
+/* Sea flicker animation */
 @keyframes seaFlicker {
   0%   { opacity: 0.2; }
   30%  { opacity: 0.8; }
@@ -151,13 +148,14 @@ html, body {
   100% { opacity: 1; }
 }
 
+/* Slight horizontal offset for Room 1 rain images */
 .room1-rain {
   transform: translate(-50%, -50%) translateX(-5vw);
 }
 
-/* --- room2 专用 --- */
+/* --- Room 2 --- */
 
-/* 铺满页面的图层（和 room1 一样居中对齐） */
+/* Centered layers for Room 2 (background, stars, lava, sun) */
 .room2-layer {
   position: absolute;
   left: 50%;
@@ -168,13 +166,13 @@ html, body {
   object-fit: contain;
 }
 
-/* 层级：背景 < 星星 < lava/sun */
+/* Layer order: background < stars < lava/sun */
 .room2-bg   { z-index: 1; }
 .room2-star { z-index: 2; }
 .room2-lava,
 .room2-sun  { z-index: 3; }
 
-/* 星星闪烁动画 */
+/* Star twinkle animation */
 @keyframes starTwinkle {
   0%   { opacity: 0.2; }
   25%  { opacity: 0.9; }
@@ -183,7 +181,7 @@ html, body {
   100% { opacity: 0.5; }
 }
 
-/* 让所有 star1-6 一闪一闪（每个稍微错峰一点） */
+/* Offset twinkle timing for each star */
 #star1 { animation: starTwinkle 3s ease-in-out 0s    infinite alternate; }
 #star2 { animation: starTwinkle 3s ease-in-out 0.4s  infinite alternate; }
 #star3 { animation: starTwinkle 3s ease-in-out 0.8s  infinite alternate; }
@@ -191,21 +189,16 @@ html, body {
 #star5 { animation: starTwinkle 3s ease-in-out 1.6s  infinite alternate; }
 #star6 { animation: starTwinkle 3s ease-in-out 2.0s  infinite alternate; }
 
-/* lava + sun 出现时可以稍微淡入一下（可选） */
+/* Lava + sun fade-in when shown */
 .room2-lava,
 .room2-sun {
   opacity: 0;
   transition: opacity 1.5s ease;
 }
 
-/* 通用隐藏（你前面如果已经有 .hidden 就不用重复） */
-.hidden {
-  display: none;
-}
+/* --- Room 3 --- */
 
-/* --- room3 专用 --- */
-
-/* 所有 room3 图层都居中 + 宽度铺满窗口 */
+/* Centered layers for Room 3 */
 .room3-layer {
   position: absolute;
   left: 50%;
@@ -216,11 +209,12 @@ html, body {
   object-fit: contain;
 }
 
-.room3-bg   { z-index: 1; }
-.room3-swan { z-index: 3; }
+/* Layer order in Room 3: background < clouds < swan */
+.room3-bg    { z-index: 1; }
+.room3-swan  { z-index: 3; }
 .room3-cloud { z-index: 2; }
 
-/* swan：缓慢旋转 */
+/* Swan slow rotation (counter-clockwise) */
 .room3-swan {
   animation: swanRotate 40s linear infinite;
 }
@@ -230,8 +224,7 @@ html, body {
   100% { transform: translate(-50%, -50%) rotate(-360deg); }
 }
 
-
-/* 云的基础透明度（不一样） */
+/* Cloud opacity variations for depth */
 #cloud1-3 { opacity: 0.3; }
 #cloud2-3 { opacity: 0.7; }
 #cloud3-3 { opacity: 0.5; }
@@ -239,20 +232,15 @@ html, body {
 #cloud5-3 { opacity: 0.4; }
 #cloud6-3 { opacity: 0.6; }
 
-/* 按 BTN4 后会额外加 cloud3-moving，启动左右移动动画 */
+/* Cloud movement class added from JS after BTN4 */
 .cloud3-moving {
   animation-name: cloud3Move;
   animation-iteration-count: infinite;
   animation-timing-function: linear;
 }
 
-/* 左 → 右 的移动动画（具体速度在 JS 里用 duration 控制） */
+/* Horizontal cloud movement (duration set in JS via animationDuration) */
 @keyframes cloud3Move {
   0%   { transform: translate(-60vw, -50%); }
   100% { transform: translate(60vw, -50%); }
-}
-
-/* 如果你之前没定义过 .hidden，可以顺手再写一次 */
-.hidden {
-  display: none;
 }

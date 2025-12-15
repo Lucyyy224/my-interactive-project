@@ -1,5 +1,8 @@
-// room1_controls.js
 
+// Handles Arduino input for Room 1
+// Starts rain and sea animations on BTN2
+
+//get elements
 const connectBtn = document.getElementById('connect-arduino');
 
 const rains = [
@@ -18,13 +21,13 @@ const seas = [
 
 let port = null;
 let reader = null;
-let started = false;   // 只在第一次按 BTN2 时启动一次动画
+let started = false;   // Only start the animation once
 
-// 连接 Arduino
+// Connect to Arduino over Web Serial
 connectBtn.addEventListener('click', async () => {
   try {
     if (!('serial' in navigator)) {
-      alert('This browser does not support Web Serial.\n请用 Chrome / Edge 打开。');
+      alert('This browser does not support Web Serial.\nPlease use Chrome or Edge.');
       return;
     }
 
@@ -37,11 +40,11 @@ connectBtn.addEventListener('click', async () => {
     listenToSerial();
   } catch (err) {
     console.error('Connect error:', err);
-    alert('连接 Arduino 失败，请检查 USB 线和端口。');
+    alert('Failed to connect to Arduino. Please check USB cable and port.');
   }
 });
 
-// 串口读取
+// Read data from the serial port
 async function listenToSerial() {
   try {
     const textDecoder = new TextDecoderStream();
@@ -65,6 +68,7 @@ async function listenToSerial() {
   }
 }
 
+// Handle one line of serial input
 function handleSerialLine(line) {
   console.log('Serial:', JSON.stringify(line));
 
@@ -73,36 +77,39 @@ function handleSerialLine(line) {
   }
 }
 
-// ------- 动画逻辑 -------
+// ------- Animation logic -------
 
 function startRainAndSea() {
-  if (started) return;   // 已经启动过就不重复
+  if (started) return;   // Do nothing if animation already started
   started = true;
 
-  // 1) rain1-3 逐渐显示 + 循环淡入淡出
+  // 1) Show rain images and start fade in/out loop
   rains.forEach((img, index) => {
     if (!img) return;
     img.classList.remove('hidden');
-    // 每张图有一点延迟（stagger），看起来是“逐渐出现”
-    const delay = index * 0.8; // 秒
+
+    // Small delay between each image to stagger the appearance
+    const delay = index * 0.8; // seconds
     img.style.animation = `rainFade 4s ease-in-out ${delay}s infinite`;
   });
 
-  // 2) 过一会儿再启动 sea1-5 的闪烁
-  //    可以根据你想要的节奏调整时间，这里是 4 秒后开始
+  // 2) Start sea flicker animation after a short delay
   setTimeout(() => {
     seas.forEach((img, index) => {
       if (!img) return;
       img.classList.remove('hidden');
+
       const delay = index * 0.6;
       img.style.animation = `seaFlicker 3s ease-in-out ${delay}s infinite alternate`;
     });
   }, 4000);
+
+  // Play rain sound if audio helper is available
   if (window.playRainSound) window.playRainSound();
 }
 
-// ------- 键盘调试（不用 Arduino 也能看效果）-------
-// 按 1 键模拟按下 BTN2
+// ------- Keyboard debug (test without Arduino) -------
+// Press 1 to simulate BTN2
 window.addEventListener('keydown', (e) => {
   if (e.key === '1') {
     startRainAndSea();

@@ -1,5 +1,8 @@
-// === 全局模式 ===
-// "none" | "rain" | "sun" | "cloud"
+
+// p5 sketch for Room 0
+
+
+// Global state shared with controls.js
 window.appState = {
   mode: "none",
   hasTree: false
@@ -8,6 +11,7 @@ window.appState = {
 let branches = [];
 let raindrops = [];
 
+// Create a full-window canvas and attach it to the DOM
 function setup() {
   const w = window.innerWidth;
   const h = window.innerHeight;
@@ -17,7 +21,7 @@ function setup() {
   strokeCap(ROUND);
 }
 
-// 从中间偏下长出一棵树（BTN3 触发）
+// Start a new tree from the lower center (triggered on BTN3)
 function startSunTree() {
   window.appState.hasTree = true;
   branches = [];
@@ -28,22 +32,23 @@ function startSunTree() {
 }
 
 function draw() {
-  clear();  // 每一帧擦掉之前的内容
+  // Clear the previous frame
+  clear();
 
   const mode = window.appState.mode;
 
-  // 只要有树，就一直画树（不受 mode 限制）
+  // If a tree has been started, always keep drawing it
   if (window.appState.hasTree) {
     drawTree();
   }
 
-  // 下雨模式：在上面叠加雨
+  // In rain mode, draw rain on top
   if (mode === "rain") {
     drawRain();
   }
 }
 
-// 画树（生长动画）
+// Draw all branches of the tree
 function drawTree() {
   for (let b of branches) {
     b.update();
@@ -51,8 +56,9 @@ function drawTree() {
   }
 }
 
-// 全屏雨
+// Draw fullscreen rain
 function drawRain() {
+  // Add a few new raindrops each frame
   for (let i = 0; i < 8; i++) {
     raindrops.push({
       x: random(0, width),
@@ -65,21 +71,24 @@ function drawRain() {
   stroke(180, 210, 255, 180);
   strokeWeight(2);
 
+  // Move and draw each drop
   for (let d of raindrops) {
     line(d.x, d.y, d.x, d.y + d.len);
     d.y += d.speed;
   }
 
+  // Remove drops that are off-screen
   raindrops = raindrops.filter(d => d.y < height + 40);
 }
 
+// Keep the canvas in sync with window size
 function windowResized() {
   const w = window.innerWidth;
   const h = window.innerHeight;
   resizeCanvas(w, h);
 }
 
-// ---- Branch 类：你的灰蓝小树 ----
+// ---- Branch class: controls one segment of the tree ----
 class Branch {
   constructor(x, y, angle, depth) {
     this.start = createVector(x, y);
@@ -93,6 +102,7 @@ class Branch {
     this.hasBranched = false;
     this.thickness = map(this.depth, 0, 6, 8, 1);
 
+    // Soft blue-gray color that changes with depth
     this.col = color(
       80 + this.depth * 12,
       100 + this.depth * 10,
@@ -100,6 +110,7 @@ class Branch {
     );
   }
 
+  // Grow the branch and decide when to split
   update() {
     if (this.len < this.maxLen) {
       this.len += this.growthSpeed;
@@ -109,6 +120,7 @@ class Branch {
     }
   }
 
+  // Create two child branches from the end of this branch
   branchOut() {
     let endPos = this.getEndPos();
     let angleOffset1 = random(0.25, 0.5);
@@ -118,12 +130,14 @@ class Branch {
     branches.push(new Branch(endPos.x, endPos.y, this.angle + angleOffset2, this.depth + 1));
   }
 
+  // Get the end point of the current branch
   getEndPos() {
     let dx = cos(this.angle) * this.len;
     let dy = sin(this.angle) * this.len;
     return createVector(this.start.x + dx, this.start.y + dy);
   }
 
+  // Draw the branch and small leaves at the tips
   show() {
     stroke(this.col);
     strokeWeight(this.thickness);
@@ -131,6 +145,7 @@ class Branch {
     let endPos = this.getEndPos();
     line(this.start.x, this.start.y, endPos.x, endPos.y);
 
+    // Draw a small leaf on deeper branches
     if (this.len >= this.maxLen && this.depth >= 3) {
       noStroke();
       fill(180, 210, 255, 210);
@@ -139,5 +154,5 @@ class Branch {
   }
 }
 
-// 暴露给 controls.js 用
+// Expose to controls.js so BTN3 can trigger the tree
 window.startSunTree = startSunTree;

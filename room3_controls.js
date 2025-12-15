@@ -1,9 +1,8 @@
-// room3_controls.js
-// 功能：连接 Arduino → 收到 BTN4 → 让云开始左右移动（像 room0）
+
 
 const connectBtn = document.getElementById('connect-arduino');
 
-// 所有云（room3）
+// All cloud images in Room 3
 const clouds3 = [
   document.getElementById('cloud1-3'),
   document.getElementById('cloud2-3'),
@@ -15,13 +14,13 @@ const clouds3 = [
 
 let port = null;
 let reader = null;
-let cloudsStarted = false;
+let cloudsStarted = false;   // Make sure we only start the animation once
 
-// 连接 Arduino
+// Connect to Arduino over Web Serial
 connectBtn.addEventListener('click', async () => {
   try {
     if (!('serial' in navigator)) {
-      alert('This browser does not support Web Serial.\n请用 Chrome / Edge 打开。');
+      alert('This browser does not support Web Serial.\nPlease use Chrome or Edge.');
       return;
     }
 
@@ -34,11 +33,11 @@ connectBtn.addEventListener('click', async () => {
     listenToSerial();
   } catch (err) {
     console.error('Connect error:', err);
-    alert('连接 Arduino 失败，请检查 USB 线和端口。');
+    alert('Failed to connect to Arduino. Please check USB cable and port.');
   }
 });
 
-// 串口读取
+// Read data from the serial port
 async function listenToSerial() {
   try {
     const textDecoder = new TextDecoderStream();
@@ -62,6 +61,7 @@ async function listenToSerial() {
   }
 }
 
+// Handle one line of serial input
 function handleSerialLine(line) {
   console.log('Serial:', JSON.stringify(line));
 
@@ -70,29 +70,35 @@ function handleSerialLine(line) {
   }
 }
 
-// ---------- 云动画 ----------
+// ---------- Cloud animation ----------
 
 function startCloudsRoom3() {
-  if (cloudsStarted) return;  // 只启动一次就够了
+  // If clouds are already moving, do nothing
+  if (cloudsStarted) return;
   cloudsStarted = true;
 
   clouds3.forEach(cloud => {
     if (!cloud) return;
 
+    // Add CSS class that defines the horizontal movement
     cloud.classList.add('cloud3-moving');
 
-    // 随机速度（18~30 秒跑完一趟）
+    // Random speed: 18–30 seconds for one loop
     const duration = 18 + Math.random() * 12;
-    // 随机起点（负 delay = 从动画中途开始，看起来更自然）
+
+    // Random start offset so clouds don't move in sync
+    // Negative delay makes the animation start in the middle
     const delay = -Math.random() * duration;
 
     cloud.style.animationDuration = duration + 's';
     cloud.style.animationDelay = delay + 's';
   });
+
+  // Play wind sound if available
   if (window.playWindSound) window.playWindSound();
 }
 
-// ---------- 键盘调试：按 3 键模拟 BTN4 ----------
+// ---------- Keyboard debug: press "3" to simulate BTN4 ----------
 
 window.addEventListener('keydown', (e) => {
   if (e.key === '3') {

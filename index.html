@@ -6,58 +6,60 @@
 
   <link rel="stylesheet" href="style.css" />
 
-  <!-- p5.js -->
+  <!-- p5.js library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js"></script>
-  <!-- 树 + 雨 -->
+
+  <!-- p5 sketch for tree + rain -->
   <script src="sketch.js"></script>
-    <!-- 新增这一行 -->
+
+  <!-- Audio controller (ambient + effects) -->
   <script src="audio.js" defer></script>
-  <!-- Arduino + 模式切换 -->
+
+  <!-- Arduino connection + mode switching -->
   <script src="controls.js" defer></script>
 </head>
 <body>
 
-  <!-- 连接 Arduino -->
+  <!-- Button to connect Arduino -->
   <button id="connect-arduino" class="connect-btn">Connect Arduino</button>
 
   <div id="room0" class="scene">
 
-    <!-- 背景 -->
+    <!-- Background image -->
     <img src="room0/background.PNG" class="layer background" />
 
-    <!-- 云（默认隐藏，只在 BTN4 时显示 + 移动） -->
+    <!-- Clouds (hidden by default; shown in cloud mode / BTN4) -->
     <img id="cloud1" src="room0/cloud1.PNG" class="cloud layer hidden" />
     <img id="cloud2" src="room0/cloud2.PNG" class="cloud layer hidden" />
     <img id="cloud3" src="room0/cloud3.PNG" class="cloud layer hidden" />
     <img id="cloud4" src="room0/cloud4.PNG" class="cloud layer hidden" />
     <img id="cloud5" src="room0/cloud5.PNG" class="cloud layer hidden" />
 
+    <!-- Doors to other rooms -->
     <a href="room1.html">
-  <img id="door1" src="room0/door1.PNG" class="door" />
-</a>
+      <img id="door1" src="room0/door1.PNG" class="door" />
+    </a>
 
-<a href="room2.html">
-  <img id="door2" src="room0/door2.PNG" class="door" />
-</a>
+    <a href="room2.html">
+      <img id="door2" src="room0/door2.PNG" class="door" />
+    </a>
 
-<a href="room3.html">
-  <img id="door3" src="room0/door3.PNG" class="door" />
-</a>
+    <a href="room3.html">
+      <img id="door3" src="room0/door3.PNG" class="door" />
+    </a>
 
-
-    <!-- p5 全屏画布（用来画雨 + 树） -->
+    <!-- p5 canvas holder (used to draw rain + tree) -->
     <div id="tree-holder"></div>
 
-    <!-- 雨 PNG（BTN2 时出现） -->
+    <!-- Rain PNGs (shown in rain mode / BTN2) -->
     <img id="rain1" src="room1/rain1.PNG" class="rain-img hidden" />
     <img id="rain2" src="room1/rain2.PNG" class="rain-img hidden" />
     <img id="rain3" src="room1/rain3.PNG" class="rain-img hidden" />
 
-    <!-- 太阳 PNG（BTN3 时出现） -->
+    <!-- Sun PNG (shown in sun mode / BTN3) -->
     <img id="sun" src="room0/sun.PNG" class="sun-img hidden" />
 
   </div>
 
 </body>
 </html>
-

@@ -5,23 +5,25 @@
   <title>Room 3</title>
 
   <link rel="stylesheet" href="style.css" />
-    <script src="audio.js" defer></script>
+  <!-- Audio controller (ambient + effects) -->
+  <script src="audio.js" defer></script>
+  <!-- Arduino input + Room 3 logic -->
   <script src="room3_controls.js" defer></script>
 </head>
 <body>
 
-  <!-- 连接 Arduino -->
+  <!-- Button to connect Arduino -->
   <button id="connect-arduino" class="connect-btn">Connect Arduino</button>
 
   <div class="scene">
 
-    <!-- 背景：最底层 -->
+    <!-- Background layer -->
     <img src="room3/background.PNG" class="room3-layer room3-bg" />
 
-    <!-- 天鹅：缓慢旋转 -->
+    <!-- Swan (slow rotation in CSS) -->
     <img src="room3/swan.PNG" class="room3-layer room3-swan" id="swan" />
 
-    <!-- 云：透明度不一，静止；按 BTN4 后开始移动 -->
+    <!-- Clouds: static at first; start moving when BTN4 is triggered -->
     <img src="room3/cloud1.PNG" class="room3-layer room3-cloud" id="cloud1-3" />
     <img src="room3/cloud2.PNG" class="room3-layer room3-cloud" id="cloud2-3" />
     <img src="room3/cloud3.PNG" class="room3-layer room3-cloud" id="cloud3-3" />
@@ -29,7 +31,7 @@
     <img src="room3/cloud5.PNG" class="room3-layer room3-cloud" id="cloud5-3" />
     <img src="room3/cloud6.PNG" class="room3-layer room3-cloud" id="cloud6-3" />
 
-    <!-- 返回 room0 -->
+    <!-- Back to Room 0 -->
     <a href="index.html" class="back-btn">Back</a>
 
   </div>
